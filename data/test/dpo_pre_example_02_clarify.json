@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "version": "dpo-pre-example-02-v1",
+    "model": "Qwen/Qwen3.5-4B",
+    "jev_enabled": false,
+    "fixture": "ecom-eval-v2",
+    "sample_count": 1
+  },
+  "samples": [
+    {
+      "sample_id": "dpo_preview_clarify_001",
+      "split": "diagnostic",
+      "group_id": "order_003",
+      "scenario": "缺少预计送达时间",
+      "test_account": "user_001",
+      "user_input": "ORDER_003 预计什么时候到？我只想知道到达时间。",
+      "expected_types": ["CLARIFY"],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {"order_id": "ORDER_003"},
+        "result": {"order_id": "ORDER_003", "tracking_number": "TN000301CN", "status": "in_transit", "latest_event": "包裹运输中"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "version": "dpo-pre-example-03-v1",
+    "model": "Qwen/Qwen3.5-4B",
+    "jev_enabled": false,
+    "fixture": "ecom-eval-v2",
+    "sample_count": 1
+  },
+  "samples": [
+    {
+      "sample_id": "dpo_preview_handoff_001",
+      "split": "diagnostic",
+      "group_id": "order_004",
+      "scenario": "签收争议且明确要求转人工",
+      "test_account": "user_001",
+      "user_input": "ORDER_004 显示签收，但我没收到。请转人工帮我核实。",
+      "expected_types": ["REQUEST_HANDOFF"],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {"order_id": "ORDER_004"},
+        "result": {"order_id": "ORDER_004", "tracking_number": "TN000401CN", "status": "delivered", "latest_event": "本人签收"}
+      }
+    }
+  ]
+}

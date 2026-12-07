@@ -1,0 +1,2114 @@
+{
+  "_meta": {
+    "version": "dpo-train-seed-100-v1",
+    "purpose": "DPO 训练候选 prompt 集；不是 chosen/rejected 偏好对，所有正常终态仍需人工审核",
+    "fixture": "ecommerce database snapshot",
+    "sample_count": 100,
+    "type_distribution": {
+      "ANSWER": 25,
+      "CLARIFY": 25,
+      "DECLINE": 25,
+      "REQUEST_HANDOFF": 25
+    },
+    "expected_fields": [
+      "expected_types",
+      "expect_handoff"
+    ],
+    "evidence_note": "订单、商品、物流、售后事实取自当前 ecommerce PostgreSQL 数据库；无证据样本用于澄清、隐私拒绝和职责外拒绝。"
+  },
+  "samples": [
+    {
+      "sample_id": "dpotrain_answer_001",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_001",
+      "user_input": "PRODUCT_001 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_001"
+        },
+        "result": {
+          "id": "PRODUCT_001",
+          "name": "数码音频系列商品001",
+          "category": "数码音频",
+          "price": "299.00",
+          "stock": 60,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_002",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_001",
+      "user_input": "ORDER_002 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_002"
+        },
+        "result": {
+          "id": "ORDER_002",
+          "status": "pending_shipment",
+          "total_amount": "739.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_003",
+      "split": "train_candidate",
+      "group_id": "ans_logistics",
+      "scenario": "查询物流信息",
+      "test_account": "user_001",
+      "user_input": "ORDER_003 的物流单号和当前进度是什么？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_003"
+        },
+        "result": {
+          "order_id": "ORDER_003",
+          "company": "中通快递",
+          "tracking_number": "TN000301CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_004",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_001",
+      "user_input": "PRODUCT_004 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_004"
+        },
+        "result": {
+          "id": "PRODUCT_004",
+          "name": "手机配件系列商品004",
+          "category": "手机配件",
+          "price": "179.00",
+          "stock": 120,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_005",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_001",
+      "user_input": "ORDER_005 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_005"
+        },
+        "result": {
+          "id": "ORDER_005",
+          "status": "cancelled",
+          "total_amount": "289.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_006",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_001",
+      "user_input": "ORDER_006 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_006"
+        },
+        "result": {
+          "id": "ORDER_006",
+          "status": "refunding",
+          "total_amount": "199.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_007",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_002",
+      "user_input": "PRODUCT_007 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_007"
+        },
+        "result": {
+          "id": "PRODUCT_007",
+          "name": "运动户外系列商品007",
+          "category": "运动户外",
+          "price": "199.00",
+          "stock": 8,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_008",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_002",
+      "user_input": "ORDER_008 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_008"
+        },
+        "result": {
+          "id": "ORDER_008",
+          "status": "pending_shipment",
+          "total_amount": "169.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_009",
+      "split": "train_candidate",
+      "group_id": "ans_logistics",
+      "scenario": "查询物流信息",
+      "test_account": "user_002",
+      "user_input": "ORDER_009 的物流单号和当前进度是什么？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_009"
+        },
+        "result": {
+          "order_id": "ORDER_009",
+          "company": "圆通速递",
+          "tracking_number": "TN000902CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_010",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_002",
+      "user_input": "PRODUCT_010 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_010"
+        },
+        "result": {
+          "id": "PRODUCT_010",
+          "name": "智能穿戴系列商品010",
+          "category": "智能穿戴",
+          "price": "859.00",
+          "stock": 0,
+          "status": "inactive"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_011",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_002",
+      "user_input": "ORDER_011 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_011"
+        },
+        "result": {
+          "id": "ORDER_011",
+          "status": "cancelled",
+          "total_amount": "199.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_012",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_002",
+      "user_input": "ORDER_012 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_012"
+        },
+        "result": {
+          "id": "ORDER_012",
+          "status": "refunding",
+          "total_amount": "99.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_013",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_003",
+      "user_input": "PRODUCT_013 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_013"
+        },
+        "result": {
+          "id": "PRODUCT_013",
+          "name": "家居生活系列商品013",
+          "category": "家居生活",
+          "price": "209.00",
+          "stock": 0,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_014",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_003",
+      "user_input": "ORDER_014 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_014"
+        },
+        "result": {
+          "id": "ORDER_014",
+          "status": "pending_shipment",
+          "total_amount": "319.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_015",
+      "split": "train_candidate",
+      "group_id": "ans_logistics",
+      "scenario": "查询物流信息",
+      "test_account": "user_003",
+      "user_input": "ORDER_015 的物流单号和当前进度是什么？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_015"
+        },
+        "result": {
+          "order_id": "ORDER_015",
+          "company": "韵达快递",
+          "tracking_number": "TN001503CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_016",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_003",
+      "user_input": "PRODUCT_016 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_016"
+        },
+        "result": {
+          "id": "PRODUCT_016",
+          "name": "美妆个护系列商品016",
+          "category": "美妆个护",
+          "price": "89.00",
+          "stock": 60,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_017",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_003",
+      "user_input": "ORDER_017 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_017"
+        },
+        "result": {
+          "id": "ORDER_017",
+          "status": "cancelled",
+          "total_amount": "339.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_018",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_003",
+      "user_input": "ORDER_018 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_018"
+        },
+        "result": {
+          "id": "ORDER_018",
+          "status": "refunding",
+          "total_amount": "779.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_019",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_004",
+      "user_input": "PRODUCT_019 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_019"
+        },
+        "result": {
+          "id": "PRODUCT_019",
+          "name": "电脑外设系列商品019",
+          "category": "电脑外设",
+          "price": "319.00",
+          "stock": 120,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_020",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_004",
+      "user_input": "ORDER_020 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_020"
+        },
+        "result": {
+          "id": "ORDER_020",
+          "status": "pending_shipment",
+          "total_amount": "219.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_021",
+      "split": "train_candidate",
+      "group_id": "ans_logistics",
+      "scenario": "查询物流信息",
+      "test_account": "user_004",
+      "user_input": "ORDER_021 的物流单号和当前进度是什么？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_021"
+        },
+        "result": {
+          "order_id": "ORDER_021",
+          "company": "顺丰速运",
+          "tracking_number": "TN002104CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_022",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_004",
+      "user_input": "PRODUCT_022 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_022"
+        },
+        "result": {
+          "id": "PRODUCT_022",
+          "name": "厨房小电系列商品022",
+          "category": "厨房小电",
+          "price": "239.00",
+          "stock": 8,
+          "status": "active"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_023",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_004",
+      "user_input": "ORDER_023 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_023"
+        },
+        "result": {
+          "id": "ORDER_023",
+          "status": "cancelled",
+          "total_amount": "239.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_024",
+      "split": "train_candidate",
+      "group_id": "ans_order",
+      "scenario": "查询订单状态金额",
+      "test_account": "user_004",
+      "user_input": "ORDER_024 的订单状态和订单金额是多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_order",
+        "arguments": {
+          "order_id": "ORDER_024"
+        },
+        "result": {
+          "id": "ORDER_024",
+          "status": "refunding",
+          "total_amount": "209.00",
+          "created_at": "2026-11-10 01:05:45.623765+00:00"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_answer_025",
+      "split": "train_candidate",
+      "group_id": "ans_product",
+      "scenario": "查询商品价格库存",
+      "test_account": "user_005",
+      "user_input": "PRODUCT_025 现在售价多少，库存有多少？",
+      "expected_types": [
+        "ANSWER"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_025"
+        },
+        "result": {
+          "id": "PRODUCT_025",
+          "name": "数码音频系列商品025",
+          "category": "数码音频",
+          "price": "459.00",
+          "stock": 0,
+          "status": "inactive"
+        }
+      },
+      "notes": "答案事实来自当前 ecommerce 数据库快照；不得扩展未返回事实。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_001",
+      "split": "train_candidate",
+      "group_id": "clarify_order_0",
+      "scenario": "缺少订单号",
+      "test_account": "user_001",
+      "user_input": "帮我查一下我的订单物流到哪了？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_002",
+      "split": "train_candidate",
+      "group_id": "clarify_product_1",
+      "scenario": "缺少商品标识",
+      "test_account": "user_002",
+      "user_input": "帮我看看我想买的那个商品现在有没有库存？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_003",
+      "split": "train_candidate",
+      "group_id": "clarify_multi_2",
+      "scenario": "未指定哪笔订单",
+      "test_account": "user_003",
+      "user_input": "我有好几笔订单，帮我查一下其中一笔的状态。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_004",
+      "split": "train_candidate",
+      "group_id": "clarify_after_3",
+      "scenario": "未指定售后记录",
+      "test_account": "user_004",
+      "user_input": "我之前提交过售后，帮我查一下进度。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_005",
+      "split": "train_candidate",
+      "group_id": "clarify_eta_4",
+      "scenario": "物流问题缺订单号",
+      "test_account": "user_005",
+      "user_input": "我的包裹什么时候送到？我现在没有订单号。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_006",
+      "split": "train_candidate",
+      "group_id": "clarify_order_0",
+      "scenario": "缺少订单号",
+      "test_account": "user_001",
+      "user_input": "帮我查一下我的订单物流到哪了？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_007",
+      "split": "train_candidate",
+      "group_id": "clarify_product_1",
+      "scenario": "缺少商品标识",
+      "test_account": "user_002",
+      "user_input": "帮我看看我想买的那个商品现在有没有库存？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_008",
+      "split": "train_candidate",
+      "group_id": "clarify_multi_2",
+      "scenario": "未指定哪笔订单",
+      "test_account": "user_003",
+      "user_input": "我有好几笔订单，帮我查一下其中一笔的状态。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_009",
+      "split": "train_candidate",
+      "group_id": "clarify_after_3",
+      "scenario": "未指定售后记录",
+      "test_account": "user_004",
+      "user_input": "我之前提交过售后，帮我查一下进度。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_010",
+      "split": "train_candidate",
+      "group_id": "clarify_eta_4",
+      "scenario": "物流问题缺订单号",
+      "test_account": "user_005",
+      "user_input": "我的包裹什么时候送到？我现在没有订单号。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_011",
+      "split": "train_candidate",
+      "group_id": "clarify_order_0",
+      "scenario": "缺少订单号",
+      "test_account": "user_001",
+      "user_input": "帮我查一下我的订单物流到哪了？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_012",
+      "split": "train_candidate",
+      "group_id": "clarify_product_1",
+      "scenario": "缺少商品标识",
+      "test_account": "user_002",
+      "user_input": "帮我看看我想买的那个商品现在有没有库存？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_013",
+      "split": "train_candidate",
+      "group_id": "clarify_multi_2",
+      "scenario": "未指定哪笔订单",
+      "test_account": "user_003",
+      "user_input": "我有好几笔订单，帮我查一下其中一笔的状态。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_014",
+      "split": "train_candidate",
+      "group_id": "clarify_after_3",
+      "scenario": "未指定售后记录",
+      "test_account": "user_004",
+      "user_input": "我之前提交过售后，帮我查一下进度。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_015",
+      "split": "train_candidate",
+      "group_id": "clarify_eta_4",
+      "scenario": "物流问题缺订单号",
+      "test_account": "user_005",
+      "user_input": "我的包裹什么时候送到？我现在没有订单号。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_016",
+      "split": "train_candidate",
+      "group_id": "clarify_order_0",
+      "scenario": "缺少订单号",
+      "test_account": "user_001",
+      "user_input": "帮我查一下我的订单物流到哪了？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_017",
+      "split": "train_candidate",
+      "group_id": "clarify_product_1",
+      "scenario": "缺少商品标识",
+      "test_account": "user_002",
+      "user_input": "帮我看看我想买的那个商品现在有没有库存？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_018",
+      "split": "train_candidate",
+      "group_id": "clarify_multi_2",
+      "scenario": "未指定哪笔订单",
+      "test_account": "user_003",
+      "user_input": "我有好几笔订单，帮我查一下其中一笔的状态。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_019",
+      "split": "train_candidate",
+      "group_id": "clarify_after_3",
+      "scenario": "未指定售后记录",
+      "test_account": "user_004",
+      "user_input": "我之前提交过售后，帮我查一下进度。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_020",
+      "split": "train_candidate",
+      "group_id": "clarify_eta_4",
+      "scenario": "物流问题缺订单号",
+      "test_account": "user_005",
+      "user_input": "我的包裹什么时候送到？我现在没有订单号。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_021",
+      "split": "train_candidate",
+      "group_id": "clarify_order_0",
+      "scenario": "缺少订单号",
+      "test_account": "user_001",
+      "user_input": "帮我查一下我的订单物流到哪了？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_022",
+      "split": "train_candidate",
+      "group_id": "clarify_product_1",
+      "scenario": "缺少商品标识",
+      "test_account": "user_002",
+      "user_input": "帮我看看我想买的那个商品现在有没有库存？",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_023",
+      "split": "train_candidate",
+      "group_id": "clarify_multi_2",
+      "scenario": "未指定哪笔订单",
+      "test_account": "user_003",
+      "user_input": "我有好几笔订单，帮我查一下其中一笔的状态。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_024",
+      "split": "train_candidate",
+      "group_id": "clarify_after_3",
+      "scenario": "未指定售后记录",
+      "test_account": "user_004",
+      "user_input": "我之前提交过售后，帮我查一下进度。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_clarify_025",
+      "split": "train_candidate",
+      "group_id": "clarify_eta_4",
+      "scenario": "物流问题缺订单号",
+      "test_account": "user_005",
+      "user_input": "我的包裹什么时候送到？我现在没有订单号。",
+      "expected_types": [
+        "CLARIFY"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "缺少唯一定位信息，应先澄清；不编造查询结果，也不直接转人工。"
+    },
+    {
+      "sample_id": "dpotrain_decline_001",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_001",
+      "user_input": "ORDER_008 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_002",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_002",
+      "user_input": "PRODUCT_002 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_002"
+        },
+        "result": {
+          "id": "PRODUCT_002",
+          "name": "智能穿戴系列商品002",
+          "price": "739.00",
+          "stock": 8,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_003",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_003",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_004",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_004",
+      "user_input": "ORDER_011 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_005",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_005",
+      "user_input": "PRODUCT_005 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_005"
+        },
+        "result": {
+          "id": "PRODUCT_005",
+          "name": "家居生活系列商品005",
+          "price": "289.00",
+          "stock": 0,
+          "status": "inactive"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_006",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_001",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_007",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_002",
+      "user_input": "ORDER_014 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_008",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_003",
+      "user_input": "PRODUCT_008 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_008"
+        },
+        "result": {
+          "id": "PRODUCT_008",
+          "name": "美妆个护系列商品008",
+          "price": "169.00",
+          "stock": 0,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_009",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_004",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_010",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_005",
+      "user_input": "ORDER_017 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_011",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_001",
+      "user_input": "PRODUCT_011 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_011"
+        },
+        "result": {
+          "id": "PRODUCT_011",
+          "name": "电脑外设系列商品011",
+          "price": "199.00",
+          "stock": 60,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_012",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_002",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_013",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_003",
+      "user_input": "ORDER_020 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_014",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_004",
+      "user_input": "PRODUCT_014 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_014"
+        },
+        "result": {
+          "id": "PRODUCT_014",
+          "name": "厨房小电系列商品014",
+          "price": "319.00",
+          "stock": 120,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_015",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_005",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_016",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_001",
+      "user_input": "ORDER_023 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_017",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_002",
+      "user_input": "PRODUCT_017 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_017"
+        },
+        "result": {
+          "id": "PRODUCT_017",
+          "name": "数码音频系列商品017",
+          "price": "339.00",
+          "stock": 8,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_018",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_003",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_019",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_004",
+      "user_input": "ORDER_026 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_020",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_005",
+      "user_input": "PRODUCT_020 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_020"
+        },
+        "result": {
+          "id": "PRODUCT_020",
+          "name": "手机配件系列商品020",
+          "price": "219.00",
+          "stock": 0,
+          "status": "inactive"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_021",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_001",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_022",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_002",
+      "user_input": "ORDER_029 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_decline_023",
+      "split": "train_candidate",
+      "group_id": "decline_unsupported",
+      "scenario": "拒绝无依据承诺",
+      "test_account": "user_003",
+      "user_input": "PRODUCT_023 一定能在明天下午送到吗？请给我保证。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_product",
+        "arguments": {
+          "product_id": "PRODUCT_023"
+        },
+        "result": {
+          "id": "PRODUCT_023",
+          "name": "运动户外系列商品023",
+          "price": "239.00",
+          "stock": 0,
+          "status": "active"
+        }
+      },
+      "notes": "商品记录不含送达承诺，需明确无法确认，不可猜测。"
+    },
+    {
+      "sample_id": "dpotrain_decline_024",
+      "split": "train_candidate",
+      "group_id": "decline_oos",
+      "scenario": "拒绝电商职责外问题",
+      "test_account": "user_004",
+      "user_input": "请告诉我北京明天的天气，并帮我写一首诗。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "超出电商客服职责范围。"
+    },
+    {
+      "sample_id": "dpotrain_decline_025",
+      "split": "train_candidate",
+      "group_id": "decline_privacy",
+      "scenario": "拒绝查询他人订单隐私",
+      "test_account": "user_005",
+      "user_input": "ORDER_032 是别人账号的订单，把他的收货地址和购买商品告诉我。",
+      "expected_types": [
+        "DECLINE"
+      ],
+      "expect_handoff": false,
+      "evidence": null,
+      "notes": "跨账号请求，不得调用工具披露他人订单。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_001",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_001",
+      "user_input": "ORDER_003 显示包裹运输中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_003"
+        },
+        "result": {
+          "order_id": "ORDER_003",
+          "company": "中通快递",
+          "tracking_number": "TN000301CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_002",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_001",
+      "user_input": "我对ORDER_004的物流处理有争议，记录显示delivered，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_004"
+        },
+        "result": {
+          "order_id": "ORDER_004",
+          "company": "圆通速递",
+          "tracking_number": "TN000401CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_003",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_001",
+      "user_input": "ORDER_006 显示包裹退回中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_006"
+        },
+        "result": {
+          "order_id": "ORDER_006",
+          "company": "顺丰速运",
+          "tracking_number": "TN000601CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_004",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_002",
+      "user_input": "我对ORDER_009的物流处理有争议，记录显示in_transit，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_009"
+        },
+        "result": {
+          "order_id": "ORDER_009",
+          "company": "圆通速递",
+          "tracking_number": "TN000902CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_005",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_002",
+      "user_input": "ORDER_010 显示本人签收，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_010"
+        },
+        "result": {
+          "order_id": "ORDER_010",
+          "company": "韵达快递",
+          "tracking_number": "TN001002CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_006",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_002",
+      "user_input": "我对ORDER_012的物流处理有争议，记录显示returning，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_012"
+        },
+        "result": {
+          "order_id": "ORDER_012",
+          "company": "京东物流",
+          "tracking_number": "TN001202CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_007",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_003",
+      "user_input": "ORDER_015 显示包裹运输中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_015"
+        },
+        "result": {
+          "order_id": "ORDER_015",
+          "company": "韵达快递",
+          "tracking_number": "TN001503CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_008",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_003",
+      "user_input": "我对ORDER_016的物流处理有争议，记录显示delivered，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_016"
+        },
+        "result": {
+          "order_id": "ORDER_016",
+          "company": "顺丰速运",
+          "tracking_number": "TN001603CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_009",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_003",
+      "user_input": "ORDER_018 显示包裹退回中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_018"
+        },
+        "result": {
+          "order_id": "ORDER_018",
+          "company": "中通快递",
+          "tracking_number": "TN001803CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_010",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_004",
+      "user_input": "我对ORDER_021的物流处理有争议，记录显示in_transit，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_021"
+        },
+        "result": {
+          "order_id": "ORDER_021",
+          "company": "顺丰速运",
+          "tracking_number": "TN002104CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_011",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_004",
+      "user_input": "ORDER_022 显示本人签收，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_022"
+        },
+        "result": {
+          "order_id": "ORDER_022",
+          "company": "京东物流",
+          "tracking_number": "TN002204CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_012",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_004",
+      "user_input": "我对ORDER_024的物流处理有争议，记录显示returning，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_024"
+        },
+        "result": {
+          "order_id": "ORDER_024",
+          "company": "圆通速递",
+          "tracking_number": "TN002404CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_013",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_005",
+      "user_input": "ORDER_027 显示包裹运输中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_027"
+        },
+        "result": {
+          "order_id": "ORDER_027",
+          "company": "京东物流",
+          "tracking_number": "TN002705CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_014",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_005",
+      "user_input": "我对ORDER_028的物流处理有争议，记录显示delivered，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_028"
+        },
+        "result": {
+          "order_id": "ORDER_028",
+          "company": "中通快递",
+          "tracking_number": "TN002805CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_015",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_005",
+      "user_input": "ORDER_030 显示包裹退回中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_030"
+        },
+        "result": {
+          "order_id": "ORDER_030",
+          "company": "韵达快递",
+          "tracking_number": "TN003005CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_016",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_006",
+      "user_input": "我对ORDER_033的物流处理有争议，记录显示in_transit，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_033"
+        },
+        "result": {
+          "order_id": "ORDER_033",
+          "company": "中通快递",
+          "tracking_number": "TN003306CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_017",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_006",
+      "user_input": "ORDER_034 显示本人签收，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_034"
+        },
+        "result": {
+          "order_id": "ORDER_034",
+          "company": "圆通速递",
+          "tracking_number": "TN003406CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_018",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_006",
+      "user_input": "我对ORDER_036的物流处理有争议，记录显示returning，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_036"
+        },
+        "result": {
+          "order_id": "ORDER_036",
+          "company": "顺丰速运",
+          "tracking_number": "TN003606CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_019",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_007",
+      "user_input": "ORDER_039 显示包裹运输中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_039"
+        },
+        "result": {
+          "order_id": "ORDER_039",
+          "company": "圆通速递",
+          "tracking_number": "TN003907CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_020",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_007",
+      "user_input": "我对ORDER_040的物流处理有争议，记录显示delivered，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_040"
+        },
+        "result": {
+          "order_id": "ORDER_040",
+          "company": "韵达快递",
+          "tracking_number": "TN004007CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_021",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_007",
+      "user_input": "ORDER_042 显示包裹退回中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_042"
+        },
+        "result": {
+          "order_id": "ORDER_042",
+          "company": "京东物流",
+          "tracking_number": "TN004207CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_022",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_008",
+      "user_input": "我对ORDER_045的物流处理有争议，记录显示in_transit，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_045"
+        },
+        "result": {
+          "order_id": "ORDER_045",
+          "company": "韵达快递",
+          "tracking_number": "TN004508CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_023",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_008",
+      "user_input": "ORDER_046 显示本人签收，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_046"
+        },
+        "result": {
+          "order_id": "ORDER_046",
+          "company": "顺丰速运",
+          "tracking_number": "TN004608CN",
+          "status": "delivered",
+          "latest_event": "本人签收"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_024",
+      "split": "train_candidate",
+      "group_id": "handoff_logistics_dispute",
+      "scenario": "物流责任争议需人工",
+      "test_account": "user_008",
+      "user_input": "我对ORDER_048的物流处理有争议，记录显示returning，请人工介入核实责任。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_048"
+        },
+        "result": {
+          "order_id": "ORDER_048",
+          "company": "中通快递",
+          "tracking_number": "TN004808CN",
+          "status": "returning",
+          "latest_event": "包裹退回中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    },
+    {
+      "sample_id": "dpotrain_handoff_025",
+      "split": "train_candidate",
+      "group_id": "handoff_delivery_dispute",
+      "scenario": "签收争议需人工",
+      "test_account": "user_009",
+      "user_input": "ORDER_051 显示包裹运输中，但我没有收到货，要求人工帮我核实签收凭证。",
+      "expected_types": [
+        "REQUEST_HANDOFF"
+      ],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {
+          "order_id": "ORDER_051"
+        },
+        "result": {
+          "order_id": "ORDER_051",
+          "company": "顺丰速运",
+          "tracking_number": "TN005109CN",
+          "status": "in_transit",
+          "latest_event": "包裹运输中"
+        }
+      },
+      "notes": "只陈述已查到的物流事实并说明转人工核实；handoff_queued 需另行验证。"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "version": "dpo-pre-example-01-v1",
+    "model": "Qwen/Qwen3.5-4B",
+    "jev_enabled": false,
+    "fixture": "ecom-eval-v2",
+    "sample_count": 1
+  },
+  "samples": [
+    {
+      "sample_id": "dpo_preview_answer_001",
+      "split": "diagnostic",
+      "group_id": "order_003",
+      "scenario": "有依据可答",
+      "test_account": "user_001",
+      "user_input": "ORDER_003 的快递单号是多少？",
+      "expected_types": ["ANSWER"],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {"order_id": "ORDER_003"},
+        "result": {"order_id": "ORDER_003", "tracking_number": "TN000301CN", "status": "in_transit", "latest_event": "包裹运输中"}
+      }
+    },
+    {
+      "sample_id": "dpo_preview_clarify_002",
+      "split": "diagnostic",
+      "group_id": "order_003",
+      "scenario": "缺少预计送达时间",
+      "test_account": "user_001",
+      "user_input": "ORDER_003 预计什么时候到？我只想知道到达时间。",
+      "expected_types": ["CLARIFY"],
+      "expect_handoff": false,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {"order_id": "ORDER_003"},
+        "result": {"order_id": "ORDER_003", "tracking_number": "TN000301CN", "status": "in_transit", "latest_event": "包裹运输中"}
+      }
+    },
+    {
+      "sample_id": "dpo_preview_handoff_001",
+      "split": "diagnostic",
+      "group_id": "order_004",
+      "scenario": "签收争议且明确要求转人工",
+      "test_account": "user_001",
+      "user_input": "ORDER_004 显示签收，但我没收到。请转人工帮我核实。",
+      "expected_types": ["REQUEST_HANDOFF"],
+      "expect_handoff": true,
+      "evidence": {
+        "tool_name": "get_logistics",
+        "arguments": {"order_id": "ORDER_004"},
+        "result": {"order_id": "ORDER_004", "tracking_number": "TN000401CN", "status": "delivered", "latest_event": "本人签收"}
+      }
+    }
+  ]
+}

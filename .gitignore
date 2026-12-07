@@ -1,0 +1,27 @@
+# Local metadata and Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Local credentials and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+*.key
+
+# Model weights and training artifacts
+models/
+checkpoints/
+adapters/
+logs/
+
+# Raw model collection outputs and scored run results
+/data/test/*_output.json
+/data/test/result/
+/data/train/*candidates*.jsonl
+/data/train/*result*.jsonl
+
+# Keep this file's final newline
